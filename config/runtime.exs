@@ -13,7 +13,9 @@ config :libcluster,
       strategy: Cluster.Strategy.Epmd,
       config: [
         hosts:
-          System.get_env("CLUSTER_HOSTS", []) |> String.split(",") |> Enum.map(&String.to_atom/1)
+          (System.get_env("CLUSTER_HOSTS") || [])
+          |> String.split(",")
+          |> Enum.map(&String.to_atom/1)
       ]
     ]
   ]
