@@ -1,0 +1,28 @@
+{
+  "apps": [
+    {
+      "app_id": "app_c27dc60d-1cf2-4ff0-9ff9-08e2375e5a2f",
+      "org_id": "user_5b9ae517-8059-42f9-9337-24452e6f5649",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_c27dc60d-1cf2-4ff0-9ff9-08e2375e5a2f.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_c27dc60d-1cf2-4ff0-9ff9-08e2375e5a2f.git",
+      "name": "clever-cluster-1",
+      "alias": "clever-cluster-1"
+    },
+    {
+      "app_id": "app_d74493d5-19b4-4585-b327-c6ded8b24a41",
+      "org_id": "user_5b9ae517-8059-42f9-9337-24452e6f5649",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_d74493d5-19b4-4585-b327-c6ded8b24a41.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_d74493d5-19b4-4585-b327-c6ded8b24a41.git",
+      "name": "clever-cluster-2",
+      "alias": "clever-cluster-2"
+    },
+    {
+      "app_id": "app_cfbb7fc9-d043-4787-ab66-8b78cdfe6dba",
+      "org_id": "user_5b9ae517-8059-42f9-9337-24452e6f5649",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_cfbb7fc9-d043-4787-ab66-8b78cdfe6dba.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_cfbb7fc9-d043-4787-ab66-8b78cdfe6dba.git",
+      "name": "clever-cluster-3",
+      "alias": "clever-cluster-3"
+    }
+  ]
+}
