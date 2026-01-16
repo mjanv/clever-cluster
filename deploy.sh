@@ -88,6 +88,8 @@ create_instance() {
     clever env set PHX_SERVER true --alias "${instance_name}"
     clever env set PHX_HOST "${instance_name}.cleverapps.io" --alias "${instance_name}"
     clever env set CC_ELIXIR_VERSION "1.19" --alias "${instance_name}"
+    clever env set CC_MIX_BUILD_GOAL "deploy.release" --alias "${instance_name}"
+    clever env set CC_RUN_COMMAND "_build/prod/rel/clever_cluster/bin/clever_cluster start" --alias "${instance_name}"
 
     # Set Erlang node configuration for clustering
     local node_name="${instance_name}@${instance_name}.cleverapps.io"
