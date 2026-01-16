@@ -66,6 +66,7 @@ generate_secret() {
 create_instance() {
     local instance_name="$1"
     local index="$2"
+    local release_cookie="${3:-}"  # Optional cookie parameter
 
     log_info "Creating instance: ${instance_name}"
 
@@ -94,7 +95,12 @@ create_instance() {
     # Set Erlang node configuration for clustering
     local node_name="${instance_name}@${instance_name}.cleverapps.io"
     clever env set RELEASE_NODE "${node_name}" --alias "${instance_name}"
-    clever env set RELEASE_COOKIE "clever_cluster_cookie_$(generate_secret | head -c 32)" --alias "${instance_name}"
+
+    # Use provided cookie or generate a new one
+    if [ -z "$release_cookie" ]; then
+        release_cookie="clever_cluster_cookie_$(generate_secret | head -c 32)"
+    fi
+    clever env set RELEASE_COOKIE "${release_cookie}" --alias "${instance_name}"
 
     log_success "Environment configured for ${instance_name}"
 
@@ -119,13 +125,17 @@ deploy_cluster() {
 
     log_info "Deploying cluster with ${count} instances"
 
+    # Generate a shared cookie for all instances in the cluster
+    local shared_cookie="clever_cluster_cookie_$(generate_secret | head -c 32)"
+    log_info "Generated shared RELEASE_COOKIE for cluster"
+
     # Initialize config file
     echo "[]" > "${CONFIG_FILE}.tmp"
 
     # Create all instances
     for i in $(seq 1 "$count"); do
         local instance_name="${APP_PREFIX}-${i}"
-        create_instance "${instance_name}" "$i" || {
+        create_instance "${instance_name}" "$i" "${shared_cookie}" || {
             log_error "Failed to create instance ${instance_name}"
             continue
         }
@@ -166,11 +176,22 @@ add_instance() {
         exit 1
     fi
 
+    # Get the existing cookie from the first instance
+    local first_instance=$(jq -r '.[0].name' "${CONFIG_FILE}")
+    local existing_cookie=$(clever env --alias "${first_instance}" 2>/dev/null | grep "RELEASE_COOKIE" | cut -d'=' -f2- | tr -d '"')
+
+    if [ -z "$existing_cookie" ]; then
+        log_error "Could not retrieve RELEASE_COOKIE from existing instances"
+        exit 1
+    fi
+
+    log_info "Using existing RELEASE_COOKIE from cluster"
+
     local current_count=$(jq 'length' "${CONFIG_FILE}")
     local new_index=$((current_count + 1))
     local instance_name="${APP_PREFIX}-${new_index}"
 
-    create_instance "${instance_name}" "${new_index}" || {
+    create_instance "${instance_name}" "${new_index}" "${existing_cookie}" || {
         log_error "Failed to create instance ${instance_name}"
         exit 1
     }
